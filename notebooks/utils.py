@@ -19,6 +19,7 @@ from Bio.Seq import Seq
 import re
 from scipy.stats import norm
 
+from matplotlib.colors import Normalize
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.colors import LinearSegmentedColormap, to_hex
 
@@ -65,7 +66,7 @@ cmap_browns = LinearSegmentedColormap.from_list('browns', ['lightgray', 'darkkha
 cmap_white_to_blue = LinearSegmentedColormap.from_list('blues', ['white', 'steelblue'])
 cmap_grays = LinearSegmentedColormap.from_list('grays', ['lightgray', 'gray'])
 cmap_greens = LinearSegmentedColormap.from_list('greens', ["#8FBC8F", "#2E8B57"])
-cmap_green_blue = LinearSegmentedColormap.from_list('greens', ['lightgreen', 'lightgray', 'steelblue'])
+cmap_green_blue = LinearSegmentedColormap.from_list('greens', ['darkseagreen', 'lightgray', 'steelblue'])
 cmap_green_brown_blue = LinearSegmentedColormap.from_list('green_brown_blue', ['darkseagreen', 'darkkhaki', 'sienna', 'steelblue'])
 
 def load_blast(path):
@@ -94,6 +95,7 @@ def _clean_product(product:str):
     # product = product[0].lower() + product[1:]
 
     return product.strip()
+
 
 
 def load_annotations(data_dir:str='../data/annotations', as_df:bool=False):
